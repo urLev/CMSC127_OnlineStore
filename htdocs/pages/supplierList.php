@@ -12,5 +12,7 @@
 <body>
     <h1>Supplier List</h1>
 
+    This is where suppliers will be displayed
+
 </body>
 </html>
