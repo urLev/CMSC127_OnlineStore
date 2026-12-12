@@ -1,30 +1,24 @@
 <?php
-    require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../config.php";
 
-    //To add: key sent from the page => [real table, primary key column, page to return to]
-    $tables = [
-        'user' => ['table' => 'User', 'pk' => 'UserID', 'redirect' => 'userList.php']
-    ];
+$tables = [
+    'user' => ['table' => 'User', 'pk' => 'UserID', 'redirect' => '../pages/userList.php']  // use your real folder name
+];
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ISSET($_POST['type'], $_POST['id'])){
-        $type = $_POST['type'];
+if (isset($_GET['type'], $_GET['id']) && isset($tables[$_GET['type']])) {
+    $cfg = $tables[$_GET['type']];
+    $id  = (int)$_GET['id'];
 
-        if(ISSET($tables[$type])){
-            $cfg = $tables[$type];
-            $id = (int)$_POST['id'];
+    $sql = "DELETE FROM `{$cfg['table']}` WHERE `{$cfg['pk']}` = $id";
 
-            $stmt = $connection -> prepare(
-                "DELETE FROM `{$cfg['table']}` WHERE `{$cfg['pk']}` = ?"
-            );
-            $stmt -> bind_param("i", $id);
-            $stmt -> execute();
-            $stmt -> close();
-
-            header("Location: " . $cfg['redirect']);
-            exit;
-        }
+    if ($connection->query($sql) === TRUE) {
+        echo "Record deleted successfully";
+    } else {
+        echo "Error deleting record: " . $connection->error;
     }
+} else {
+    echo "Invalid request.";
+}
 
-    http_response_code(400);
-    echo "Invalid Request.";
+$connection->close();
 ?>
