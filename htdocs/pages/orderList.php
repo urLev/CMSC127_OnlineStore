@@ -17,4 +17,3 @@ $result = $connection->query("SELECT o.OrderID, o.OrderDate, o.TotalAmount, o.Or
     </tr>
     <?php endwhile; ?>
 </table>
-
