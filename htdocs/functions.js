@@ -12,11 +12,11 @@ function toggleMode(mode){
     }
 }
 
-function confirmDelete(id){
+function confirmDelete(user ,id){
     if(confirm('Are you sure you want to delete user #' + id + '?')){
         const form = document.createElement('form');
         form.method = 'POST';
-        form.action = 'delete.php'
+        form.action = '../crudOperations/delete.php'
 
         const typeInput = document.createElement('input');
         typeInput.type = 'hidden';
