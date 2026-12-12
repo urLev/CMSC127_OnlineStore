@@ -20,6 +20,15 @@
     <script src = "/../functions.js"></script>
 </head>
 <body>
+
+    <div class="topnav">
+        <a href = "dashboard.php">Dashboard</a>
+        <a class = 'active'>User List</a>
+        <a href="supplierList.php">Supplier List</a>
+        <a href="categoryList.php">Category List</a>
+        <a href="productList.php">Product List</a>
+    </div>
+
     <h2>User List</h2>
 
     <p>Number of Users: <?php echo $result -> num_rows;?></p>
