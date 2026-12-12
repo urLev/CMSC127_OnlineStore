@@ -20,11 +20,7 @@ th {
     color: white;
 }
 
-tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-.modifyButtonsUL {
+.modButUL {
     background-color: lightblue;
     display: flex;
     justify-content: flex-end;
@@ -32,7 +28,19 @@ tr:nth-child(even) {
     padding: 10px;
 }
 
-.modifyButtonsUL button {
+.modButUL button {
     padding: 8px 15px;
     cursor: pointer;
+}
+
+.actionCol {
+    display: none;
+}
+
+table.show-Modify .Modify{
+    display: table-cell;
+}
+
+table.show_Delete .Delete{
+    display: table-cell;
 }
