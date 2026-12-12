@@ -1,16 +1,18 @@
 <?php
-    require_once __DIR__ . "/../config.php";
+require_once __DIR__ . "/../config.php";
+$result = $connection->query("SELECT s.CompanyName, s.ContactPerson, s.PhoneNumber, u.FirstName, u.LastName FROM `Supplier` s JOIN `User` u ON s.UserID = u.UserID");
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Supplier List</title>
-</head>
-<body>
-    <h1>Supplier List</h1>
-
-</body>
-</html>
+<link rel="stylesheet" href="../style.css">
+<h2>Supplier List</h2>
+<button onclick="window.location.href='dashboard.php'">Back</button>
+<table>
+    <tr><th>Company</th><th>Contact Person</th><th>Phone</th><th>Owner</th></tr>
+    <?php while($r = $result->fetch_assoc()): ?>
+    <tr>
+        <td><?= $r['CompanyName'] ?></td>
+        <td><?= $r['ContactPerson'] ?></td>
+        <td><?= $r['PhoneNumber'] ?></td>
+        <td><?= $r['FirstName'] . ' ' . $r['LastName'] ?></td>
+    </tr>
+    <?php endwhile; ?>
+</table>
