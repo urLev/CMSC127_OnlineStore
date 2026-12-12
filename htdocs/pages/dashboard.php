@@ -16,5 +16,6 @@
     <button type = "button" onclick = "window.location.href = 'supplierList.php'">Supplier List</button>
     <button type = "button" onclick = "window.location.href = 'categoryList.php'">Category List</button>
     <button type = "button" onclick = "window.location.href = 'productsList.php'">Product List</button>
+    <button type = "button" onclick = "window.location.href = 'orderList.php'">Order List</button>
 </body>
 </html>
