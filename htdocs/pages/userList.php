@@ -25,13 +25,13 @@
     <p>Number of Users: <?php echo $result -> num_rows;?></p>
 
     <div class = "modButUL">
-        <button type = "button", onclick = "window.location.href = 'createUser.php'">
+        <button type = "button" onclick = "window.location.href = 'createUser.php'">
             Add User
         </button>
-        <button type = "button", onclick = "toggleMode('modify')">
+        <button type = "button" onclick = "toggleMode('modify')">
             Modify 
         </button>
-        <button type = "button", onclick = "toggleMode('delete')">
+        <button type = "button" onclick = "toggleMode('delete')">
             Delete
         </button>
     </div>
@@ -46,6 +46,8 @@
             <th>Contact Number</th>
             <th>Role</th>
             <th>Date Created</th>
+            <th class = 'Modify'>Action</th>
+            <th class = 'Delete'>Action</th>
         </tr>
         <?php
             if ($result -> num_rows > 0){
@@ -59,10 +61,10 @@
                     "</td><td>" . $row["ContactNumber"] . 
                     "</td><td>" . $row["Role"] .
                     "</td><td>" . $row["DateCreated"] . 
-                    "</td><td class = 'actionCol Modify'>" . 
-                        "<button type = 'button', onclick = \"window.location.href='editUser.php?id=$id'\"> Edit </button>" . 
-                    "</td><td class = 'actionCol Delete'>" . 
-                        "<button class = 'button', onclick = \"confirmDelete('user', $id)\"> Delete </button>" . 
+                    "</td><td class = 'Modify'>" . 
+                        "<button type = 'button' onclick = \"window.location.href='editUser.php?id=$id'\"> Edit </button>" . 
+                    "</td><td class='Delete'>" . 
+                        "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=user&id=$id'\">Delete</button>" . 
                     "</td></tr>";
                 } 
             } else {

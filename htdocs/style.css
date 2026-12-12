@@ -21,7 +21,6 @@ th {
 }
 
 .modButUL {
-    background-color: lightblue;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -33,14 +32,13 @@ th {
     cursor: pointer;
 }
 
-.actionCol {
-    display: none;
-}
+.Modify { display: none; }
+.Delete { display: none; }
 
 table.show-Modify .Modify{
     display: table-cell;
 }
 
-table.show_Delete .Delete{
+table.show-Delete .Delete{
     display: table-cell;
 }
