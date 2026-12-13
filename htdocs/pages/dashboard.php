@@ -28,6 +28,7 @@
 
         <?php if(hasRole("Admin","Employee")): ?>
             <a href = "orderList.php">Order List</a>
+        	<a href="reports.php">Reports</a>
         <?php endif; ?>
 
         <a class="right" href="/../phpFiles/logout.php">Log out</a>
