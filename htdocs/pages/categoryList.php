@@ -1,5 +1,8 @@
 <?php
+    require_once __DIR__ . "/../phpFiles/auth.php";
     require_once __DIR__ . "/../config.php"; 
+
+    requireRole("Admin", "Employee", "Customer", "Supplier");
 
     $sql = "SELECT * FROM `Category`";
     $result = $connection->query($sql);

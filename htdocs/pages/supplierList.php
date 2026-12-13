@@ -1,5 +1,8 @@
 <?php
+    require_once __DIR__ . "/../phpFiles/auth.php";
     require_once __DIR__ . "/../config.php"; 
+
+    requireRole("Admin", "Employee");
 
     $sql = "SELECT s.SupplierID, s.CompanyName, s.ContactPerson, s.PhoneNumber, s.Email, u.FirstName, u.LastName 
             FROM `Supplier` s JOIN `User` u ON s.UserID = u.UserID";
