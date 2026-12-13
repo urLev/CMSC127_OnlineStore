@@ -1,22 +1,71 @@
 <?php
-require_once __DIR__ . "/../config.php";
-$result = $connection->query("SELECT * FROM `Category`");
+    require_once __DIR__ . "/../config.php"; 
+
+    $sql = "SELECT * FROM `Category`";
+    $result = $connection->query($sql);
 ?>
+
 <!DOCTYPE html>
-<html>
-<head><title>Category List</title><link rel="stylesheet" href="../style.css"></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category List Screen</title>
+    <link rel="stylesheet" href="/../style.css">
+    <script src="/../functions.js"></script>
+</head>
 <body>
-    <h1>Category List</h1>
-    <button onclick="window.location.href='dashboard.php'">Back to Dashboard</button>
-    <table>
-        <tr><th>ID</th><th>Category Name</th><th>Description</th></tr>
-        <?php while($row = $result->fetch_assoc()): ?>
+
+    <div class="topnav">
+        <a href="dashboard.php">Dashboard</a>
+        <a href="userList.php">User List</a>
+        <a href="supplierList.php">Supplier List</a>
+        <a class="active">Category List</a>
+        <a href="productsList.php">Product List</a>
+    </div>
+
+    <h2>Category List</h2>
+
+    <p>Number of Categories: <?php echo $result->num_rows; ?></p>
+
+    <div class="modButUL">
+        <button type="button" onclick="window.location.href = 'createCategory.php'">
+            Add Category
+        </button>
+        <button type="button" onclick="toggleMode('categoryTable', 'modify')">
+            Modify 
+        </button>
+        <button type="button" onclick="toggleMode('categoryTable', 'delete')">
+            Delete
+        </button>
+    </div>
+
+    <table id="categoryTable">
         <tr>
-            <td><?= $row['CategoryID'] ?></td>
-            <td><?= htmlspecialchars($row['CategoryName']) ?></td>
-            <td><?= htmlspecialchars($row['Description']) ?></td>
+            <th>Category ID</th>
+            <th>Category Name</th>
+            <th>Description</th>
+            <th class="Modify">Action</th>
+            <th class="Delete">Action</th>
         </tr>
-        <?php endwhile; ?>
+        <?php
+            if ($result->num_rows > 0){
+                while ($row = $result->fetch_assoc()){
+                    $id = (int)$row['CategoryID'];
+                    echo "<tr><td>" . $row["CategoryID"] . 
+                    "</td><td>" . htmlspecialchars($row["CategoryName"]) . 
+                    "</td><td>" . htmlspecialchars($row["Description"]) . 
+                    "</td><td class='Modify'>" . 
+                        "<button type='button' onclick=\"window.location.href='editCategory.php?id=$id'\"> Edit </button>" . 
+                    "</td><td class='Delete'>" . 
+                        "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=category&id=$id'\">Delete</button>" . 
+                    "</td></tr>";
+                } 
+            } else {
+                echo "0 results";
+            } 
+            $connection->close();
+        ?>
     </table>
 </body>
 </html>
