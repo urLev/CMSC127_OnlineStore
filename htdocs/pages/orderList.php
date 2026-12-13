@@ -4,6 +4,16 @@ $result = $connection->query("SELECT o.OrderID, o.OrderDate, o.TotalAmount, o.Or
 ?>
 <link rel="stylesheet" href="../style.css">
 <h2>Order List</h2>
+
+    <div class="topnav">
+        <a href="dashboard.php">Dashboard</a>
+        <a href="userList.php">User List</a>
+        <a href="supplierList.php">Supplier List</a>
+        <a href = "categoryList.php">Category List</a>
+        <a href="productsList.php">Product List</a>
+        <a class = "active">Order List</a>
+    </div>
+
 <button onclick="window.location.href='dashboard.php'">Back</button>
 <table>
     <tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>

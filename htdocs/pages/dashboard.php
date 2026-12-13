@@ -32,6 +32,21 @@
         <a class="right" href="logout.php">Log out</a>
     </div>
 
+    <div class="topnav">
+        <a class = "active">Dashboard</a>
+        <?php if (hasRole("Admin")): ?>
+            <a href="adminDashboard.php">Admin Dashboard</a>
+            <a href="userList.php">User List</a>
+            <a href="supplierList.php">Supplier List</a>
+        <? endif; ?>
+            
+        <a href = "categoryList.php">Category List</a>
+        <a href="productsList.php">Product List</a>
+        <?php if(hasRole("Admin","Employee")): ?>
+            <a href = "orderList.php">Order List</a>
+        <? endif; ?>
+    </div>
+
     <h1>Dashboard</h1>
 
         <button type="button" onclick="window.location.href='productsList.php'">Product List</button>

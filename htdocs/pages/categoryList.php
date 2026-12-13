@@ -22,6 +22,7 @@
         <a href="supplierList.php">Supplier List</a>
         <a class="active">Category List</a>
         <a href="productsList.php">Product List</a>
+        <a href = "orderList.php">Order List</a>
     </div>
 
     <h2>Category List</h2>
