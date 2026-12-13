@@ -17,7 +17,7 @@
 
     <div class="topnav">
         <a class="active" href="dashboard.php">Dashboard</a>
-        <a href="productList.php">Product List</a>
+        <a href="productsList.php">Product List</a>
 
         <?php if (hasRole("Admin", "Employee")): ?>
             <a href="supplierList.php">Supplier List</a>
@@ -34,7 +34,7 @@
 
     <h1>Dashboard</h1>
 
-    <button type="button" onclick="window.location.href='productList.php'">Product List</button>
+        <button type="button" onclick="window.location.href='productsList.php'">Product List</button>
 
     <?php if (hasRole("Admin", "Employee")): ?>
         <button type="button" onclick="window.location.href='supplierList.php'">Supplier List</button>

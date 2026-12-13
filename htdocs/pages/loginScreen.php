@@ -75,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </p>
     <?php endif; ?>
 
-    <form method="POST" action="login.php">
+    <form method="POST" action="loginScreen.php">
 
         <label for="Email">Email</label>
         <input

@@ -1,5 +1,8 @@
 <?php
-    require_once __DIR__ . "/../config.php"; 
+    require_once __DIR__ . "/../phpFiles/auth.php";
+    require_once __DIR__ . "/../config.php";
+
+    requireRole("Admin", "Employee", "Customer", "Supplier");
 
     $sql = "SELECT p.*, c.CategoryName, s.CompanyName AS SupplierName 
             FROM `Product` p 

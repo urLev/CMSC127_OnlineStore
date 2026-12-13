@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <br>
 
-    <a href="login.php">Back to Login</a>
+    <a href="loginScreen.php">Back to Login</a>
 
 </body>
 </html>
