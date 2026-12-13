@@ -1,5 +1,5 @@
-function toggleMode(mode){
-    const table = document.getElementById('userTable');
+function toggleMode(mode, tableId = 'userTable'){
+    const table = document.getElementById(tableId);
     const modifyClass = 'show-Modify'; 
     const deleteClass = 'show-Delete';
 
@@ -12,16 +12,16 @@ function toggleMode(mode){
     }
 }
 
-function confirmDelete(user ,id){
+function confirmDelete(user, id){
     if(confirm('Are you sure you want to delete user #' + id + '?')){
         const form = document.createElement('form');
         form.method = 'POST';
-        form.action = '../crudOperations/delete.php'
+        form.action = '../crudOperations/delete.php';
 
         const typeInput = document.createElement('input');
         typeInput.type = 'hidden';
         typeInput.name = 'type';
-        typeInput.value = type;
+        typeInput.value = user;
 
         const idInput = document.createElement('input');
         idInput.type = 'hidden';
