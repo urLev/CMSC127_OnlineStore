@@ -5,7 +5,7 @@
 
     function requireLogin(): void {
         if (!isset($_SESSION['UserID'])) {
-            header("Location: /login.php");   // see note 1
+            header("Location: /loginScreen.php");
             exit();
         }
     }
@@ -13,7 +13,7 @@
     function requireRole(string ...$allowedRoles): void {
         requireLogin();
 
-        $role = $_SESSION["Role"] ?? "";      // see note 2
+        $role = $_SESSION["Role"] ?? "";
 
         if (!in_array($role, $allowedRoles, true)) {
             http_response_code(403);

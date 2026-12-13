@@ -20,7 +20,7 @@
         <a href="userList.php">User List</a>
         <a href="supplierList.php">Supplier List</a>
         <a href="categoryList.php">Category List</a>
-        <a href="productList.php">Product List</a>
+        <a href="productsList.php">Product List</a>
         <a href="orderList.php">Order List</a>
         <a class="right" href="logout.php">Log out</a>
     </div>
@@ -30,7 +30,7 @@
     <button type="button" onclick="window.location.href='userList.php'">User List</button>
     <button type="button" onclick="window.location.href='supplierList.php'">Supplier List</button>
     <button type="button" onclick="window.location.href='categoryList.php'">Category List</button>
-    <button type="button" onclick="window.location.href='productList.php'">Product List</button>
+    <button type="button" onclick="window.location.href='productsList.php'">Product List</button>
     <button type="button" onclick="window.location.href='orderList.php'">Order List</button>
 
 </body>
