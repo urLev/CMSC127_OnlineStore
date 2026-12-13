@@ -35,10 +35,10 @@
         <button type="button" onclick="window.location.href = 'createProduct.php'">
             Add Product
         </button>
-        <button type="button" onclick="toggleMode('productTable', 'modify')">
+        <button type="button" onclick="toggleMode('modify', 'productTable')">
             Modify 
         </button>
-        <button type="button" onclick="toggleMode('productTable', 'delete')">
+        <button type="button" onclick="toggleMode('delete', 'productTable')">
             Delete
         </button>
     </div>
@@ -73,7 +73,7 @@
                     "</td></tr>";
                 } 
             } else {
-                echo "0 results";
+                echo "<tr><td colspan='9' style='text-align:center;'>No products found. Click 'Add Product' to create one.</td></tr>";
             } 
             $connection->close();
         ?>
