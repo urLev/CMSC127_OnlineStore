@@ -1,11 +1,15 @@
 <?php
-    require_once __DIR__ . "/../config.php"; 
+    require_once __DIR__ . "/../phpFiles/auth.php";
+    require_once __DIR__ . "/../config.php";
+
+    requireRole("Admin", "Employee", "Customer", "Supplier");
 
     $sql = "SELECT p.*, c.CategoryName, s.CompanyName AS SupplierName 
             FROM `Product` p 
             LEFT JOIN `Category` c ON p.CategoryID = c.CategoryID 
             LEFT JOIN `Supplier` s ON p.SupplierID = s.SupplierID";
     $result = $connection->query($sql);
+    $canEdit = hasRole("Admin", "Employee");
 ?>
 
 <!DOCTYPE html>
