@@ -16,7 +16,8 @@
 <body>
 
     <div class="topnav">
-        <a class="active" href="adminDashboard.php">Admin Dashboard</a>
+        <a class="active" href="adminDashboard.php">Admin Dashboard</a>]
+        <a href = "dashboard.php">Dashboard</a>
         <a href="userList.php">User List</a>
         <a href="supplierList.php">Supplier List</a>
         <a href="categoryList.php">Category List</a>

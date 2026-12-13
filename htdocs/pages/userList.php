@@ -27,6 +27,7 @@
         <a href="supplierList.php">Supplier List</a>
         <a href="categoryList.php">Category List</a>
         <a href="productList.php">Product List</a>
+        <a href = "orderList.php">Order List</a>
     </div>
 
     <h2>User List</h2>
