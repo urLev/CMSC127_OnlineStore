@@ -1,5 +1,8 @@
 <?php
+    require_once __DIR__ . "/../phpFiles/auth.php";
     require_once __DIR__ . "/../config.php"; 
+
+    requireRole("Admin", "Employee");
 
     $sql = "SELECT s.SupplierID, s.CompanyName, s.ContactPerson, s.PhoneNumber, s.Email, u.FirstName, u.LastName 
             FROM `Supplier` s JOIN `User` u ON s.UserID = u.UserID";
@@ -23,6 +26,7 @@
         <a class="active">Supplier List</a>
         <a href="categoryList.php">Category List</a>
         <a href="productsList.php">Product List</a>
+        <a href = "orderList.php">Order List</a>
     </div>
 
     <h2>Supplier List</h2>
