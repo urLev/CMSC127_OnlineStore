@@ -28,11 +28,19 @@
 
     <h1>Admin Dashboard</h1>
 
-    <button type="button" onclick="window.location.href='userList.php'">User List</button>
-    <button type="button" onclick="window.location.href='supplierList.php'">Supplier List</button>
-    <button type="button" onclick="window.location.href='categoryList.php'">Category List</button>
-    <button type="button" onclick="window.location.href='productsList.php'">Product List</button>
-    <button type="button" onclick="window.location.href='orderList.php'">Order List</button>
+        <hr style="margin: 30px 0; border: 1px solid #ddd;">
+        
+        <h3>Admin Database Tools</h3>
+        
+        <button type="button" style="background-color: #ffc107; color: black;" 
+                onclick="window.location.href='/../phpFiles/backup.php'">
+            Download Database Backup
+        </button>
+        
+        <button type="button" style="background-color: #dc3545; color: white;" 
+                onclick="window.location.href='/../phpFiles/restore.php'">
+            Restore Database
+        </button>
 
 </body>
 </html>
