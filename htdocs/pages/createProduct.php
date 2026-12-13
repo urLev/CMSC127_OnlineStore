@@ -1,7 +1,10 @@
 // Basis: https://www.geeksforgeeks.org/php/build-a-grocery-store-web-app-using-php-with-mysql/
+<?php
+    require_once __DIR__ . "/../config.php";
+?>
 
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta http-equiv="Content-Type" 
         content="text/html; charset=UTF-8">
@@ -67,7 +70,7 @@
             $q="insert into Product(ProductName,ProductStatus,DateAdded)
             values('$ProductName','$ProductStatus','$DateAdded')";
 
-            mysqli_query($con,$q);
+            mysqli_query($connection,$q);
             header("location:index.php");
         }
         
