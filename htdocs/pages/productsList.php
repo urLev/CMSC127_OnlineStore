@@ -6,6 +6,8 @@
             LEFT JOIN `Category` c ON p.CategoryID = c.CategoryID 
             LEFT JOIN `Supplier` s ON p.SupplierID = s.SupplierID";
     $result = $connection->query($sql);
+    $queryFailed = ($result === false);
+    $productCount = $queryFailed ? 0 : $result->num_rows;
 ?>
 
 <!DOCTYPE html>
@@ -29,7 +31,7 @@
 
     <h2>Product List</h2>
 
-    <p>Number of Products: <?php echo $result->num_rows; ?></p>
+    <p>Number of Products: <?php echo $productCount; ?></p>
 
     <div class="modButUL">
         <button type="button" onclick="window.location.href = 'createProduct.php'">
@@ -56,25 +58,27 @@
             <th class="Delete">Action</th>
         </tr>
         <?php
-            if ($result->num_rows > 0){
-                while ($row = $result->fetch_assoc()){
+            if ($queryFailed) {
+                echo "<tr><td colspan='9'>Unable to load products.</td></tr>";
+            } elseif ($productCount > 0) {
+                while ($row = $result->fetch_assoc()) {
                     $id = (int)$row['ProductID'];
-                    echo "<tr><td>" . $row["ProductID"] . 
-                    "</td><td>" . htmlspecialchars($row["ProductName"]) . 
-                    "</td><td>" . htmlspecialchars($row["CategoryName"] ?? 'N/A') . 
-                    "</td><td>" . htmlspecialchars($row["SupplierName"] ?? 'N/A') . 
-                    "</td><td>₱" . number_format($row["Price"], 2) . 
-                    "</td><td>" . $row["NumberStocks"] . 
-                    "</td><td>" . htmlspecialchars($row["ProductStatus"]) . 
-                    "</td><td class='Modify'>" . 
-                        "<button type='button' onclick=\"window.location.href='editProduct.php?id=$id'\"> Edit </button>" . 
-                    "</td><td class='Delete'>" . 
-                        "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=product&id=$id'\">Delete</button>" . 
+                    echo "<tr><td>" . $id .
+                    "</td><td>" . htmlspecialchars($row["ProductName"] ?? '', ENT_QUOTES, 'UTF-8') .
+                    "</td><td>" . htmlspecialchars($row["CategoryName"] ?? 'N/A', ENT_QUOTES, 'UTF-8') .
+                    "</td><td>" . htmlspecialchars($row["SupplierName"] ?? 'N/A', ENT_QUOTES, 'UTF-8') .
+                    "</td><td>₱" . number_format((float)$row["Price"], 2) .
+                    "</td><td>" . (int)$row["NumberStocks"] .
+                    "</td><td>" . htmlspecialchars($row["ProductStatus"] ?? '', ENT_QUOTES, 'UTF-8') .
+                    "</td><td class='Modify'>" .
+                        "<button type='button' onclick=\"window.location.href='editProduct.php?id=$id'\"> Edit </button>" .
+                    "</td><td class='Delete'>" .
+                        "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=product&id=$id'\">Delete</button>" .
                     "</td></tr>";
-                } 
+                }
             } else {
-                echo "0 results";
-            } 
+                echo "<tr><td colspan='9'>No products found.</td></tr>";
+            }
             $connection->close();
         ?>
     </table>
