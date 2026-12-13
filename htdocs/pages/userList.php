@@ -1,5 +1,8 @@
 <?php
+    require_once __DIR__ . "/../phpFiles/auth.php";
     require_once __DIR__ . "/../config.php"; 
+
+    requireRole("Admin");
 
     //Read database
     $sql = "SELECT UserID, FirstName, LastName, Email,

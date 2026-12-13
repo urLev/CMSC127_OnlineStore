@@ -1,6 +1,10 @@
 <?php
-require_once __DIR__ . "/../config.php";
-$result = $connection->query("SELECT o.OrderID, o.OrderDate, o.TotalAmount, o.OrderStatus, u.FirstName, u.LastName FROM `Order` o JOIN `User` u ON o.UserID = u.UserID");
+    require_once __DIR__ . "/../phpFiles/auth.php";
+    require_once __DIR__ . "/../config.php";
+
+    requireRole("Admin", "Employee");
+
+    $result = $connection->query("SELECT o.OrderID, o.OrderDate, o.TotalAmount, o.OrderStatus, u.FirstName, u.LastName FROM `Order` o JOIN `User` u ON o.UserID = u.UserID");
 ?>
 <link rel="stylesheet" href="../style.css">
 <h2>Order List</h2>
