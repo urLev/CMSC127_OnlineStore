@@ -5,6 +5,27 @@ body {
     color: #4a251d;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #333;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f4ec;
+}
+
 .box {
     max-width: 1200px;
     margin: 30px auto;
