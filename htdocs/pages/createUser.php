@@ -77,91 +77,166 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create User</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffdd1;
+            color: #4a251d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 480px;
+            border: 1.5px solid #5a3e36;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        p.sub {
+            color: #5a3e36;
+            font-size: 14px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e6e6e6;
+            padding-bottom: 15px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #5a3e36;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #4a251d;
+        }
+
+        .err {
+            color: #b02a37;
+            background: #fdecea;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .ok {
+            color: #146c43;
+            background: #d1e7dd;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn-outline {
+            border: 1px solid #1d63dc;
+            color: #1d63dc;
+            background: #fff;
+        }
+
+        .btn-primary {
+            border: 1px solid #1d63dc;
+            background: #1d63dc;
+            color: #fff;
+        }
+    </style>
 </head>
-
 <body>
+    <div class="box">
+        <h1>Create Account</h1>
+        <p class="sub">Fill in your personal information below.</p>
 
-    <h2>Create Account</h2>
+        <?php if ($error != ""): ?>
+            <div class="err"><?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
 
-    <?php if ($error != ""): ?>
-        <p style="color: red;">
-            <?php echo htmlspecialchars($error); ?>
-        </p>
-    <?php endif; ?>
+        <?php if ($success != ""): ?>
+            <div class="ok"><?php echo htmlspecialchars($success); ?></div>
+        <?php endif; ?>
 
-    <?php if ($success != ""): ?>
-        <p style="color: green;">
-            <?php echo htmlspecialchars($success); ?>
-        </p>
-    <?php endif; ?>
+        <form method="POST" action="createUser.php">
+            <div class="field">
+                <label for="FirstName">First Name</label>
+                <input type="text" id="FirstName" name="FirstName" placeholder="Enter First Name" required>
+            </div>
 
-    <form method="POST" action="createUser.php">
+            <div class="field">
+                <label for="LastName">Last Name</label>
+                <input type="text" id="LastName" name="LastName" placeholder="Enter Last Name" required>
+            </div>
 
-        <label for="FirstName">First Name</label>
-        <input
-            type="text"
-            id="FirstName"
-            name="FirstName"
-            placeholder="Enter First Name"
-            required
-        >
+            <div class="field">
+                <label for="Email">Email</label>
+                <input type="email" id="Email" name="Email" placeholder="Enter Email" required>
+            </div>
 
-        <br><br>
+            <div class="field">
+                <label for="Password">Password</label>
+                <input type="password" id="Password" name="Password" placeholder="Enter Password" required>
+            </div>
 
-        <label for="LastName">Last Name</label>
-        <input
-            type="text"
-            id="LastName"
-            name="LastName"
-            placeholder="Enter Last Name"
-            required
-        >
+            <div class="field">
+                <label for="Role">Role</label>
+                <select id="Role" name="Role" required>
+                    <option value="">Select Role</option>
+                    <option value="Customer">Customer</option>
+                    <option value="Supplier">Supplier</option>
+                </select>
+            </div>
 
-        <br><br>
-
-        <label for="Email">Email</label>
-        <input
-            type="email"
-            id="Email"
-            name="Email"
-            placeholder="Enter Email"
-            required
-        >
-
-        <br><br>
-
-        <label for="Password">Password</label>
-        <input
-            type="password"
-            id="Password"
-            name="Password"
-            placeholder="Enter Password"
-            required
-        >
-
-        <br><br>
-
-        <label for="Role">Role</label>
-        <select id="Role" name="Role" required>
-            <option value="">Select Role</option>
-            <option value="Customer">Customer</option>
-            <option value="Supplier">Supplier</option>
-        </select>
-
-        <br><br>
-
-        <button type="submit">Create Account</button>
-
-    </form>
-
-    <br>
-
-    <a href="loginScreen.php">Back to Login</a>
-
+            <div class="actions">
+                <a href="loginScreen.php" class="btn btn-outline">Back to Login</a>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
