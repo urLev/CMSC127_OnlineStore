@@ -31,6 +31,7 @@
         <a href="categoryList.php">Category List</a>
         <a href="productList.php">Product List</a>
         <a href = "orderList.php">Order List</a>
+        <a href = "reports.php">Reports</a>
     </div>
 
     <h2>User List</h2>
