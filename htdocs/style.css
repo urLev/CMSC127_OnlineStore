@@ -29,27 +29,6 @@ p.sub {
     padding-bottom: 12px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-th, td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background-color: #333;
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: #f7f4ec;
-}
-
 .modButUL {
     display: flex;
     justify-content: flex-end;
@@ -246,4 +225,36 @@ table.show-Delete .Delete {
     font-size: 12px;
     color: #5a3e36;
     margin-top: 30px;
+}
+
+table.adminTable th {
+    background: #4A2F24;
+    color: #fff8e7;
+    border-color: #2b140a;
+}
+
+table.adminTable td {
+    border-color: #d9cbb8;
+}
+
+table.adminTable tr:nth-child(even) {
+    background: #f7f4ec;
+}
+
+#denied {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc3545;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    z-index: 9999;
+}
+
+#denied.show {
+    display: block;
 }
