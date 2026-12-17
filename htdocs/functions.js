@@ -34,3 +34,23 @@ function confirmDelete(user ,id){
         form.submit();
     }
 }
+
+function denyAccess(e) {
+    if (window.IS_ADMIN) {
+        return true;
+    }
+
+    e.preventDefault();
+
+    let p = document.getElementById('denied');
+    if (!p) {
+        p = document.createElement('div');
+        p.id = 'denied';
+        p.innerText = 'Access Denied';
+        document.body.appendChild(p);
+    }
+
+    p.classList.add('show');
+    setTimeout(() => p.classList.remove('show'), 2000);
+    return false;
+}
