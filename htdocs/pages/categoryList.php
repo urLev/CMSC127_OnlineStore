@@ -26,6 +26,7 @@
         <a class="active">Category List</a>
         <a href="productsList.php">Product List</a>
         <a href = "orderList.php">Order List</a>
+        <a href="reports.php">Reports</a>
     </div>
 
     <h2>Category List</h2>
@@ -44,7 +45,7 @@
         </button>
     </div>
 
-    <table id="categoryTable">
+    <table class = "adminTable" id="categoryTable">
         <tr>
             <th>Category ID</th>
             <th>Category Name</th>

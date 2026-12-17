@@ -17,70 +17,6 @@ $result = $connection->query($sql);
     <title>Supplier List Screen</title>
     <link rel="stylesheet" href="/../style.css">
     <script src="/../functions.js"></script>
-    <style>
-        body {
-            background: #fffdd1;
-            color: #4a251d;
-        }
-
-        .box {
-            max-width: 1200px;
-            margin: 30px auto;
-            border: 1.5px solid #5a3e36;
-            border-radius: 12px;
-            padding: 25px;
-            background: #fff;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            overflow-x: auto;
-        }
-
-        h2 {
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-
-        p.sub {
-            color: #5a3e36;
-            font-size: 14px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #e6e6e6;
-            padding-bottom: 12px;
-        }
-
-        .modButUL {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .modButUL button {
-            padding: 8px 16px;
-            border: 1px solid #4A2F24;
-            border-radius: 4px;
-            background: #4A2F24;
-            color: #ffffff;
-            cursor: pointer;
-        }
-        
-        .modButUL button:hover {
-            background: #331f17;
-        }        
-
-        th {
-            background-color: #4A2F24;
-            color: #fff8e7;
-            border-color: #2b140a;
-        }
-
-        td {
-            border-color: #d9cbb8;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f7f4ec;
-        }
-    </style>
 </head>
 <body>
 
@@ -89,8 +25,9 @@ $result = $connection->query($sql);
         <a href="userList.php">User List</a>
         <a class="active">Supplier List</a>
         <a href="categoryList.php">Category List</a>
-        <a href="productList.php">Product List</a>
+        <a href="productsList.php">Product List</a>
         <a href="orderList.php">Order List</a>
+        <a href="reports.php">Reports</a>
     </div>
 
     <div class="box">
@@ -103,7 +40,7 @@ $result = $connection->query($sql);
             <button type="button" onclick="toggleMode('delete', 'supplierTable')">Delete</button>
         </div>
 
-        <table id="supplierTable">
+        <table class = "adminTable" id="supplierTable">
             <tr>
                 <th>Supplier ID</th>
                 <th>Company Name</th>

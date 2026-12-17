@@ -37,14 +37,12 @@ $r3 = $connection->query($sql3);
 <body>
     <div class="topnav">
         <a href="dashboard.php">Dashboard</a>
+        <a href="userList.php">User List</a>
+        <a class="active">Supplier List</a>
+        <a href="categoryList.php">Category List</a>
         <a href="productsList.php">Product List</a>
-        <?php if (hasRole("Admin", "Employee")): ?>
-            <a href="supplierList.php">Supplier List</a>
-            <a href="categoryList.php">Category List</a>
-            <a href="orderList.php">Order List</a>
-        <?php endif; ?>
-        <a class="active">Reports</a>
-        <a class="right" href="logout.php">Log out</a>
+        <a href="orderList.php">Order List</a>
+        <a class = "active">Reports</a>
     </div>
 
     <h2>Business Reports</h2>
@@ -52,7 +50,7 @@ $r3 = $connection->query($sql3);
     <button onclick="window.print()" style="padding:10px; background:#333; color:white; border:none; cursor:pointer; margin-bottom:20px;"> Print / Save as PDF</button>
 
     <h3>1. Revenue by Category</h3>
-    <table>
+    <table class = "adminTable">
         <tr><th>Category</th><th>Total Revenue (₱)</th></tr>
         <?php while($r = $r1->fetch_assoc()): ?>
             <tr><td><?= htmlspecialchars($r['CategoryName']) ?></td><td>₱<?= number_format($r['TotalSales'], 2) ?></td></tr>
@@ -60,7 +58,7 @@ $r3 = $connection->query($sql3);
     </table>
 
     <h3>2. Top 5 Best Customers</h3>
-    <table>
+    <table class = "adminTable">
         <tr><th>Customer Name</th><th>Total Orders</th><th>Total Spent (₱)</th></tr>
         <?php while($r = $r2->fetch_assoc()): ?>
             <tr><td><?= htmlspecialchars($r['Customer']) ?></td><td><?= $r['TotalOrders'] ?></td><td>₱<?= number_format($r['TotalSpent'], 2) ?></td></tr>
@@ -68,7 +66,7 @@ $r3 = $connection->query($sql3);
     </table>
 
     <h3>3. Low Stock Alert</h3>
-    <table>
+    <table class = "adminTable">
         <tr><th>Product Name</th><th>Stocks Remaining</th></tr>
         <?php while($r = $r3->fetch_assoc()): ?>
             <tr><td><?= htmlspecialchars($r['ProductName']) ?></td><td style="color:red; font-weight:bold;"><?= $r['NumberStocks'] ?></td></tr>

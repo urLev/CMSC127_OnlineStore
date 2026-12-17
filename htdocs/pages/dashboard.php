@@ -11,37 +11,7 @@
     <meta charset="UTF-8">
     <title>Dashboard</title>
     <link rel="stylesheet" href="/../style.css">
-    <script>
-        window.IS_ADMIN = <?= hasRole("Admin") ? 'true' : 'false' ?>;
-
-        function denyAccess(e) {
-            if (!window.IS_ADMIN) {
-                e.preventDefault();
-                let p = document.getElementById('denied');
-                if (!p) {
-                    p = document.createElement('div');
-                    p.id = 'denied';
-                    p.innerText = 'Access Denied';
-                    p.style.cssText = 'position:fixed;
-                    top:20px;
-                    left:50%;
-                    transform:translateX(-50%);
-                    background:#dc3545;
-                    color:#fff;
-                    padding:10px 20px;
-                    border-radius:6px;
-                    font-weight:bold;
-                    z-index:9999;';
-                    document.body.appendChild(p);
-                }
-                p.style.display = 'block';
-                setTimeout(() => p.style.display = 'none', 2000);
-                return false;
-            }
-            return true;
-        }
-    </script>
-
+    <script src="/../functions.js"></script>
 </head>
 <body>
 
