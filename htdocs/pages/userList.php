@@ -23,8 +23,9 @@ $result = $connection->query($sql);
         <a class="active">User List</a>
         <a href="supplierList.php">Supplier List</a>
         <a href="categoryList.php">Category List</a>
-        <a href="productList.php">Product List</a>
+        <a href="productsList.php">Product List</a>
         <a href="orderList.php">Order List</a>
+        <a href="reports.php">Reports</a>
     </div>
 
     <div class="box">
@@ -37,7 +38,7 @@ $result = $connection->query($sql);
             <button type="button" onclick="toggleMode('delete')">Delete</button>
         </div>
 
-        <table id="userTable">
+        <table class = "adminTable" id="userTable">
             <tr>
                 <th>User ID</th>
                 <th>First Name</th>
