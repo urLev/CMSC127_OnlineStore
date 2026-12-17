@@ -45,32 +45,34 @@ $r3 = $connection->query($sql3);
         <a class = "active">Reports</a>
     </div>
 
-    <h2>Business Reports</h2>
-    
-    <button onclick="window.print()" style="padding:10px; background:#333; color:white; border:none; cursor:pointer; margin-bottom:20px;"> Print / Save as PDF</button>
+    <div class = "box">
+        <h2>Business Reports</h2>
+        
+        <button onclick="window.print()" style="padding:10px; background:#333; color:white; border:none; cursor:pointer; margin-bottom:20px;"> Print / Save as PDF</button>
 
-    <h3>1. Revenue by Category</h3>
-    <table class = "adminTable">
-        <tr><th>Category</th><th>Total Revenue (₱)</th></tr>
-        <?php while($r = $r1->fetch_assoc()): ?>
-            <tr><td><?= htmlspecialchars($r['CategoryName']) ?></td><td>₱<?= number_format($r['TotalSales'], 2) ?></td></tr>
-        <?php endwhile; ?>
-    </table>
+        <h3>1. Revenue by Category</h3>
+        <table class = "adminTable">
+            <tr><th>Category</th><th>Total Revenue (₱)</th></tr>
+            <?php while($r = $r1->fetch_assoc()): ?>
+                <tr><td><?= htmlspecialchars($r['CategoryName']) ?></td><td>₱<?= number_format($r['TotalSales'], 2) ?></td></tr>
+            <?php endwhile; ?>
+        </table>
 
-    <h3>2. Top 5 Best Customers</h3>
-    <table class = "adminTable">
-        <tr><th>Customer Name</th><th>Total Orders</th><th>Total Spent (₱)</th></tr>
-        <?php while($r = $r2->fetch_assoc()): ?>
-            <tr><td><?= htmlspecialchars($r['Customer']) ?></td><td><?= $r['TotalOrders'] ?></td><td>₱<?= number_format($r['TotalSpent'], 2) ?></td></tr>
-        <?php endwhile; ?>
-    </table>
+        <h3>2. Top 5 Best Customers</h3>
+        <table class = "adminTable">
+            <tr><th>Customer Name</th><th>Total Orders</th><th>Total Spent (₱)</th></tr>
+            <?php while($r = $r2->fetch_assoc()): ?>
+                <tr><td><?= htmlspecialchars($r['Customer']) ?></td><td><?= $r['TotalOrders'] ?></td><td>₱<?= number_format($r['TotalSpent'], 2) ?></td></tr>
+            <?php endwhile; ?>
+        </table>
 
-    <h3>3. Low Stock Alert</h3>
-    <table class = "adminTable">
-        <tr><th>Product Name</th><th>Stocks Remaining</th></tr>
-        <?php while($r = $r3->fetch_assoc()): ?>
-            <tr><td><?= htmlspecialchars($r['ProductName']) ?></td><td style="color:red; font-weight:bold;"><?= $r['NumberStocks'] ?></td></tr>
-        <?php endwhile; ?>
-    </table>
+        <h3>3. Low Stock Alert</h3>
+        <table class = "adminTable">
+            <tr><th>Product Name</th><th>Stocks Remaining</th></tr>
+            <?php while($r = $r3->fetch_assoc()): ?>
+                <tr><td><?= htmlspecialchars($r['ProductName']) ?></td><td style="color:red; font-weight:bold;"><?= $r['NumberStocks'] ?></td></tr>
+            <?php endwhile; ?>
+        </table>
+    </div>
 </body>
 </html>

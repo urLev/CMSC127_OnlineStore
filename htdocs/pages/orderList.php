@@ -33,7 +33,12 @@ $result = $connection->query($sql);
         <h2>Order List</h2>
         <p class="sub">Number of Orders: <?= $result->num_rows ?></p>
 
-        <table class = "adminTable">
+        <div class="modButUL">
+            <button onclick="toggleMode('modify', 'orderTable')">Modify</button>
+            <button onclick="toggleMode('delete', 'orderTable')">Delete</button>
+        </div>
+
+        <table class = "adminTable" id = "orderTable">
             <tr>
                 <th>ID</th>
                 <th>Customer</th>

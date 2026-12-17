@@ -33,9 +33,8 @@ $result = $connection->query($sql);
         <p class="sub">Number of Users: <?= $result->num_rows ?></p>
 
         <div class="modButUL">
-            <button type="button" onclick="window.location.href='createUser.php'">Add User</button>
-            <button type="button" onclick="toggleMode('modify')">Modify</button>
-            <button type="button" onclick="toggleMode('delete')">Delete</button>
+            <button onclick="toggleMode('modify', 'userTable')">Modify</button>
+            <button onclick="toggleMode('delete', 'userTable')">Delete</button>
         </div>
 
         <table class = "adminTable" id="userTable">
