@@ -29,48 +29,43 @@
         <a href="reports.php">Reports</a>
     </div>
 
-    <h2>Category List</h2>
+    <div class="box">
+        <h2>Category List</h2>
+        <p>Number of Categories: <?php echo $result->num_rows; ?></p>
 
-    <p>Number of Categories: <?php echo $result->num_rows; ?></p>
+        <div class="modButUL">
+            <button type="button" onclick="window.location.href = 'createCategory.php'">Add Category</button>
+            <button onclick="toggleMode('modify', 'categoryTable')">Modify</button>
+            <button onclick="toggleMode('delete', 'categoryTable')">Delete</button>
+        </div>
 
-    <div class="modButUL">
-        <button type="button" onclick="window.location.href = 'createCategory.php'">
-            Add Category
-        </button>
-        <button type="button" onclick="toggleMode('categoryTable', 'modify')">
-            Modify 
-        </button>
-        <button type="button" onclick="toggleMode('categoryTable', 'delete')">
-            Delete
-        </button>
-    </div>
-
-    <table class = "adminTable" id="categoryTable">
-        <tr>
-            <th>Category ID</th>
-            <th>Category Name</th>
-            <th>Description</th>
-            <th class="Modify">Action</th>
-            <th class="Delete">Action</th>
-        </tr>
-        <?php
-            if ($result->num_rows > 0){
-                while ($row = $result->fetch_assoc()){
-                    $id = (int)$row['CategoryID'];
-                    echo "<tr><td>" . $row["CategoryID"] . 
-                    "</td><td>" . htmlspecialchars($row["CategoryName"]) . 
-                    "</td><td>" . htmlspecialchars($row["Description"]) . 
-                    "</td><td class='Modify'>" . 
-                        "<button type='button' onclick=\"window.location.href='editCategory.php?id=$id'\"> Edit </button>" . 
-                    "</td><td class='Delete'>" . 
-                        "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=category&id=$id'\">Delete</button>" . 
-                    "</td></tr>";
+        <table class = "adminTable" id="categoryTable">
+            <tr>
+                <th>Category ID</th>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th class="Modify">Action</th>
+                <th class="Delete">Action</th>
+            </tr>
+            <?php
+                if ($result->num_rows > 0){
+                    while ($row = $result->fetch_assoc()){
+                        $id = (int)$row['CategoryID'];
+                        echo "<tr><td>" . $row["CategoryID"] . 
+                        "</td><td>" . htmlspecialchars($row["CategoryName"]) . 
+                        "</td><td>" . htmlspecialchars($row["Description"]) . 
+                        "</td><td class='Modify'>" . 
+                            "<button type='button' onclick=\"window.location.href='editCategory.php?id=$id'\"> Edit </button>" . 
+                        "</td><td class='Delete'>" . 
+                            "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=category&id=$id'\">Delete</button>" . 
+                        "</td></tr>";
+                    } 
+                } else {
+                    echo "0 results";
                 } 
-            } else {
-                echo "0 results";
-            } 
-            $connection->close();
-        ?>
-    </table>
+                $connection->close();
+            ?>
+        </table>
+    </div>
 </body>
 </html>

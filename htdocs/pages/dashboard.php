@@ -24,7 +24,7 @@
             <a href="supplierList.php" onclick="return denyAccess(event)">Supplier List</a>
         <?php endif; ?>
 
-        <a href="categoryList.php" onclick="return denyAccess(event)">Category List</a>
+        <a href="categoryList.php">Category List</a>
         <a href="productsList.php">Product List</a>
 
         <?php if (hasRole("Admin", "Employee")): ?>
