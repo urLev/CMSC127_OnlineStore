@@ -4,8 +4,32 @@ require_once __DIR__ . "/../config.php";
 
 requireRole("Admin");
 
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+
 $sql = "SELECT UserID, FirstName, LastName, Email, AddressID, ContactNumber, Role, DateCreated FROM `User`";
-$result = $connection->query($sql);
+
+if ($search !== "") {
+    $sql .= " WHERE UserID LIKE ?
+              OR FirstName LIKE ?
+              OR LastName LIKE ?
+              OR Email LIKE ?
+              OR AddressID LIKE ?
+              OR ContactNumber LIKE ?
+              OR Role LIKE ?
+              OR DateCreated LIKE ?";
+}
+
+$stmt = $connection->prepare($sql);
+
+
+if ($search !== "") {
+    $like = "%{$search}%";
+    $stmt->bind_param("ssssssss", $like, $like, $like, $like, $like, $like, $like, $like);
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+
 ?>
 
 <!DOCTYPE html>
@@ -30,6 +54,21 @@ $result = $connection->query($sql);
 
     <div class="box">
         <h2>User List</h2>
+
+        <form method="GET" action="">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for users"
+                value="<?= htmlspecialchars($search) ?>"
+            >
+            <button type="submit">Search</button>
+            
+            <button type="button" onclick="window.location.href='userList.php'">
+                Clear
+            </button>
+        </form>
+
         <p class="sub">Number of Users: <?= $result->num_rows ?></p>
 
         <div class="modButUL">

@@ -2,10 +2,27 @@
     require_once __DIR__ . "/../phpFiles/auth.php";
     require_once __DIR__ . "/../config.php"; 
 
-    requireRole("Admin", "Employee", "Customer", "Supplier");
+    $search = isset($_GET['search']) ? trim($_GET['search']) : "";
 
+    requireRole("Admin", "Employee", "Customer", "Supplier");
     $sql = "SELECT * FROM `Category`";
-    $result = $connection->query($sql);
+
+    if ($search !== "") {
+    $sql .= " WHERE CategoryID LIKE ?
+              OR CategoryName LIKE ?
+              OR Description LIKE ?";
+}
+
+    $stmt = $connection->prepare($sql);
+
+
+    if ($search !== "") {
+        $like = "%{$search}%";
+        $stmt->bind_param("sss", $like, $like, $like);
+    }
+
+    $stmt->execute();
+    $result = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -31,6 +48,22 @@
 
     <div class="box">
         <h2>Category List</h2>
+
+        <form method="GET" action="">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for a category"
+                value="<?= htmlspecialchars($search) ?>"
+            >
+            <button type="submit">Search</button>
+            
+            <button type="button" onclick="window.location.href='categoryList.php'">
+                Clear
+            </button>
+        </form>
+
+
         <p>Number of Categories: <?php echo $result->num_rows; ?></p>
 
         <div class="modButUL">

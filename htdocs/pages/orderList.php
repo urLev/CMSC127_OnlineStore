@@ -4,10 +4,32 @@ require_once __DIR__ . "/../config.php";
 
 requireRole("Admin", "Employee");
 
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+
 $sql = "SELECT o.OrderID, o.OrderDate, o.TotalAmount, o.OrderStatus, u.FirstName, u.LastName
         FROM `Order` o
         JOIN `User` u ON o.UserID = u.UserID";
-$result = $connection->query($sql);
+
+if ($search !== "") {
+    $sql .= " WHERE o.OrderID LIKE ?
+              OR o.OrderDate LIKE ?
+              OR o.TotalAmount LIKE ?
+              OR o.OrderStatus LIKE ?
+              OR u.FirstName LIKE ?
+              OR u.LastName LIKE ?";
+}
+
+$stmt = $connection->prepare($sql);
+
+
+if ($search !== "") {
+    $like = "%{$search}%";
+    $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+
 ?>
 
 <!DOCTYPE html>
@@ -31,6 +53,21 @@ $result = $connection->query($sql);
 
     <div class="box">
         <h2>Order List</h2>
+
+        <form method="GET" action="">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for orders"
+                value="<?= htmlspecialchars($search) ?>"
+            >
+            <button type="submit">Search</button>
+            
+            <button type="button" onclick="window.location.href='orderList.php'">
+                Clear
+            </button>
+        </form>
+
         <p class="sub">Number of Orders: <?= $result->num_rows ?></p>
 
         <div class="modButUL">
