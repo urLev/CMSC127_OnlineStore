@@ -4,10 +4,32 @@ require_once __DIR__ . "/../config.php";
 
 requireRole("Admin");
 
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+
 $sql = "SELECT s.SupplierID, s.CompanyName, s.ContactPerson, s.PhoneNumber, s.Email, u.FirstName, u.LastName
         FROM `Supplier` s
         JOIN `User` u ON s.UserID = u.UserID";
-$result = $connection->query($sql);
+
+if ($search !== "") {
+    $sql .= " WHERE s.SupplierID LIKE ?
+              OR s.CompanyName LIKE ?
+              OR s.ContactPerson LIKE ?
+              OR s.PhoneNumber LIKE ?
+              OR s.Email LIKE ?
+              OR u.FirstName LIKE ?
+              OR u.LastName LIKE ?";
+}
+
+$stmt = $connection->prepare($sql);
+
+if ($search !== "") {
+    $like = "%{$search}%";
+    $stmt->bind_param("sssssss", $like, $like, $like, $like, $like, $like, $like);
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+
 ?>
 
 <!DOCTYPE html>
@@ -32,6 +54,21 @@ $result = $connection->query($sql);
 
     <div class="box">
         <h2>Supplier List</h2>
+
+        <form method="GET" action="">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for suppliers"
+                value="<?= htmlspecialchars($search) ?>"
+            >
+            <button type="submit">Search</button>
+            
+            <button type="button" onclick="window.location.href='supplierList.php'">
+                Clear
+            </button>
+        </form>
+
         <p class="sub">Number of Suppliers: <?= $result->num_rows ?></p>
 
         <div class="modButUL">
