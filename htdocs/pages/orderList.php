@@ -21,7 +21,6 @@ if ($search !== "") {
 
 $stmt = $connection->prepare($sql);
 
-
 if ($search !== "") {
     $like = "%{$search}%";
     $stmt->bind_param("ssssss", $like, $like, $like, $like, $like, $like);
@@ -29,7 +28,6 @@ if ($search !== "") {
 
 $stmt->execute();
 $result = $stmt->get_result();
-
 ?>
 
 <!DOCTYPE html>
@@ -54,9 +52,9 @@ $result = $stmt->get_result();
             color: #344E41;
             -webkit-font-smoothing: antialiased;
         }
-        
+
         .sub {
-            padding:5px;
+            padding: 5px;
         }
 
         .topnav {
@@ -77,7 +75,7 @@ $result = $stmt->get_result();
         .topnav a {
             color: #344E41;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 1rem;
             font-weight: 600;
             padding: 9px 14px;
             border-radius: 999px;
@@ -107,10 +105,16 @@ $result = $stmt->get_result();
             color: #F5F5DC;
             background-color: #3A5A40;
         }
+
+        h1 {
+            font-weight: 999;
+        }
+
         h2 {
             font-weight: 999;
             padding: 10pt;
         }
+
         button {
             display: inline-flex;
             align-items: center;
@@ -122,8 +126,9 @@ $result = $stmt->get_result();
             text-decoration: none;
             padding: 12px 26px;
             border-radius: 999px;
+            cursor: pointer;
         }
-        
+
         table {
             font-weight: 500;
             display: table;
@@ -132,17 +137,23 @@ $result = $stmt->get_result();
             text-indent: initial;
             unicode-bidi: isolate;
             border-spacing: 2px;
+            width: 100%;
         }
-        th{
+
+        th {
             background-color: #3A5A40;
         }
-        td{
+
+        td {
             background-color: #FAF0E6;
         }
+
         th, td {
-          text-align: center;     
-          vertical-align: middle;
+            text-align: center;
+            vertical-align: middle;
+            padding: 10px;
         }
+
         input[type="text" i] {
             padding-block: 10px;
             padding-inline: 10px;
@@ -151,6 +162,7 @@ $result = $stmt->get_result();
             margin: 5px 10px;
         }
     </style>
+    <script src="/../functions.js"></script>
 </head>
 <body>
 
@@ -175,7 +187,7 @@ $result = $stmt->get_result();
                 value="<?= htmlspecialchars($search) ?>"
             >
             <button type="submit">Search</button>
-            
+
             <button type="button" onclick="window.location.href='orderList.php'">
                 Clear
             </button>
@@ -184,27 +196,43 @@ $result = $stmt->get_result();
         <p class="sub">Number of Orders: <?= $result->num_rows ?></p>
 
         <div class="modButUL">
-            <button onclick="toggleMode('modify', 'orderTable')">Modify</button>
-            <button onclick="toggleMode('delete', 'orderTable')">Delete</button>
+            <button type="button" onclick="toggleMode('modify', 'orderTable')">Modify</button>
+            <button type="button" onclick="toggleMode('delete', 'orderTable')">Delete</button>
         </div>
 
-        <table class = "adminTable" id = "orderTable">
+        <table class="adminTable" id="orderTable">
             <tr>
                 <th>ID</th>
                 <th>Customer</th>
                 <th>Date</th>
                 <th>Total</th>
                 <th>Status</th>
+                <th class="Modify">Action</th>
+                <th class="Delete">Action</th>
             </tr>
-            <?php while ($r = $result->fetch_assoc()): ?>
-            <tr>
-                <td><?= $r['OrderID'] ?></td>
-                <td><?= htmlspecialchars($r['FirstName'] . ' ' . $r['LastName']) ?></td>
-                <td><?= $r['OrderDate'] ?></td>
-                <td>₱<?= number_format($r['TotalAmount'], 2) ?></td>
-                <td><?= htmlspecialchars($r['OrderStatus']) ?></td>
-            </tr>
-            <?php endwhile; ?>
+            <?php
+            if ($result->num_rows > 0) {
+                while ($r = $result->fetch_assoc()) {
+                    $id = (int)$r["OrderID"];
+                    echo "<tr>
+                        <td>{$r['OrderID']}</td>
+                        <td>" . htmlspecialchars($r['FirstName'] . ' ' . $r['LastName']) . "</td>
+                        <td>{$r['OrderDate']}</td>
+                        <td>₱" . number_format($r['TotalAmount'], 2) . "</td>
+                        <td>" . htmlspecialchars($r['OrderStatus']) . "</td>
+                        <td class='Modify'>
+                            <button type='button' onclick=\"window.location.href='editOrder.php?id=$id'\">Edit</button>
+                        </td>
+                        <td class='Delete'>
+                            <button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=order&id=$id'\">Delete</button>
+                        </td>
+                    </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='7'>0 results</td></tr>";
+            }
+            $connection->close();
+            ?>
         </table>
     </div>
 
