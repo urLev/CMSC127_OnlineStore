@@ -11,14 +11,74 @@ requireRole("Admin");
     <meta charset="UTF-8">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="/../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+         * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            background: #fffdd1;
-            color: #4a251d;
-            font-family: Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #fffdd1;
+            color: #344E41;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #E4D5B4;
+            border-bottom: 1px solid #D2B48C;
+            padding: 0 24px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(52, 78, 65, 0.06);
+        }
+
+        .topnav a {
+            color: #344E41;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .topnav a:hover {
+            background-color: #DAD7CD;
+            color: #344E41;
+        }
+
+        .topnav a.active {
+            background-color: #3A5A40;
+            color: #F5F5DC;
+        }
+
+        .topnav a.right {
+            margin-left: auto;
+            border: 1.5px solid #9D825D;
+            color: #674F2D;
+            background-color: #F5F5DC;
+        }
+
+        .topnav a.right:hover {
+            border-color: #3A5A40;
+            color: #F5F5DC;
+            background-color: #3A5A40;
         }
 
         .box {
+            place-items: center;
             width: 100%;
             max-width: 600px;
             margin: 50px auto;
@@ -31,6 +91,7 @@ requireRole("Admin");
 
         h1 {
             font-size: 28px;
+            font-weight: bold;
             margin-bottom: 6px;
         }
 
@@ -58,7 +119,7 @@ requireRole("Admin");
         }
 
         .btn-primary {
-            background: #4A2F24;
+            background: #344E41;
             color: #fff;
         }
 
@@ -81,10 +142,10 @@ requireRole("Admin");
     </div>
 
     <div class="box">
-        <h1>Admin Dashboard</h1>
+        <h1 style="font-weight:999;">Admin Dashboard</h1>
         <p class="sub">Manage database backups and recovery below.</p>
 
-        <h2>Admin Database Tools</h2>
+        <h2 style="font-weight:999;">Admin Database Tools</h2>
 
         <div class="actions">
             <button type="button" class="btn btn-primary" onclick="window.location.href='backup.php'">
