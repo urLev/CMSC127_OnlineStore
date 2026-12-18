@@ -54,6 +54,10 @@ $result = $stmt->get_result();
             color: #344E41;
             -webkit-font-smoothing: antialiased;
         }
+        
+        .sub {
+            padding:5px;
+        }
 
         .topnav {
             position: sticky;
@@ -133,10 +137,16 @@ $result = $stmt->get_result();
             background-color: #3A5A40;
         }
         th, td {
-          text-align: center;     /* Centers content horizontally */
-          vertical-align: middle; /* Centers content vertically (default, good to enforce) */
+          text-align: center;     
+          vertical-align: middle;
         }
-        
+        input[type="text" i] {
+            padding-block: 10px;
+            padding-inline: 10px;
+            font-size: 1rem;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 5px 10px;
+        }
     </style>
     <script src="/../functions.js"></script>
 </head>
