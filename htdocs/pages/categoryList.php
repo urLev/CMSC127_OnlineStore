@@ -1,28 +1,28 @@
 <?php
-    require_once __DIR__ . "/../phpFiles/auth.php";
-    require_once __DIR__ . "/../config.php"; 
+require_once __DIR__ . "/../phpFiles/auth.php";
+require_once __DIR__ . "/../config.php";
 
-    $search = isset($_GET['search']) ? trim($_GET['search']) : "";
+requireRole("Admin", "Employee", "Customer", "Supplier");
 
-    requireRole("Admin", "Employee", "Customer", "Supplier");
-    $sql = "SELECT * FROM `Category`";
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
 
-    if ($search !== "") {
+$sql = "SELECT * FROM `Category`";
+
+if ($search !== "") {
     $sql .= " WHERE CategoryID LIKE ?
               OR CategoryName LIKE ?
               OR Description LIKE ?";
 }
 
-    $stmt = $connection->prepare($sql);
+$stmt = $connection->prepare($sql);
 
+if ($search !== "") {
+    $like = "%{$search}%";
+    $stmt->bind_param("sss", $like, $like, $like);
+}
 
-    if ($search !== "") {
-        $like = "%{$search}%";
-        $stmt->bind_param("sss", $like, $like, $like);
-    }
-
-    $stmt->execute();
-    $result = $stmt->get_result();
+$stmt->execute();
+$result = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
@@ -50,7 +50,7 @@
         }
         
         .sub {
-            padding:5px;
+            padding: 5px;
         }
 
         .topnav {
@@ -71,7 +71,7 @@
         .topnav a {
             color: #344E41;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 1rem;
             font-weight: 600;
             padding: 9px 14px;
             border-radius: 999px;
@@ -101,10 +101,16 @@
             color: #F5F5DC;
             background-color: #3A5A40;
         }
+
+        h1 {
+            font-weight: 999;
+        }
+
         h2 {
             font-weight: 999;
             padding: 10pt;
         }
+
         button {
             display: inline-flex;
             align-items: center;
@@ -127,16 +133,20 @@
             unicode-bidi: isolate;
             border-spacing: 2px;
         }
-        th{
+
+        th {
             background-color: #3A5A40;
         }
-        td{
+
+        td {
             background-color: #FAF0E6;
         }
+
         th, td {
-          text-align: center;     
-          vertical-align: middle;
+            text-align: center;
+            vertical-align: middle;
         }
+
         input[type="text" i] {
             padding-block: 10px;
             padding-inline: 10px;
@@ -155,7 +165,7 @@
         <a href="supplierList.php">Supplier List</a>
         <a class="active">Category List</a>
         <a href="productsList.php">Product List</a>
-        <a href = "orderList.php">Order List</a>
+        <a href="orderList.php">Order List</a>
         <a href="reports.php">Reports</a>
     </div>
 
@@ -176,16 +186,15 @@
             </button>
         </form>
 
-
-        <p>Number of Categories: <?php echo $result->num_rows; ?></p>
+        <p class="sub">Number of Categories: <?= $result->num_rows ?></p>
 
         <div class="modButUL">
-            <button type="button" onclick="window.location.href = 'createCategory.php'">Add Category</button>
-            <button onclick="toggleMode('modify', 'categoryTable')">Modify</button>
-            <button onclick="toggleMode('delete', 'categoryTable')">Delete</button>
+            <button type="button" onclick="window.location.href='createCategory.php'">Add Category</button>
+            <button type="button" onclick="toggleMode('modify', 'categoryTable')">Modify</button>
+            <button type="button" onclick="toggleMode('delete', 'categoryTable')">Delete</button>
         </div>
 
-        <table class = "adminTable" id="categoryTable">
+        <table class="adminTable" id="categoryTable">
             <tr>
                 <th>Category ID</th>
                 <th>Category Name</th>
@@ -194,24 +203,28 @@
                 <th class="Delete">Action</th>
             </tr>
             <?php
-                if ($result->num_rows > 0){
-                    while ($row = $result->fetch_assoc()){
-                        $id = (int)$row['CategoryID'];
-                        echo "<tr><td>" . $row["CategoryID"] . 
-                        "</td><td>" . htmlspecialchars($row["CategoryName"]) . 
-                        "</td><td>" . htmlspecialchars($row["Description"]) . 
-                        "</td><td class='Modify'>" . 
-                            "<button type='button' onclick=\"window.location.href='editCategory.php?id=$id'\"> Edit </button>" . 
-                        "</td><td class='Delete'>" . 
-                            "<button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=category&id=$id'\">Delete</button>" . 
-                        "</td></tr>";
-                    } 
-                } else {
-                    echo "0 results";
-                } 
-                $connection->close();
+            if ($result->num_rows > 0) {
+                while ($row = $result->fetch_assoc()) {
+                    $id = (int)$row['CategoryID'];
+                    echo "<tr>
+                        <td>{$row['CategoryID']}</td>
+                        <td>" . htmlspecialchars($row['CategoryName']) . "</td>
+                        <td>" . htmlspecialchars($row['Description']) . "</td>
+                        <td class='Modify'>
+                            <button type='button' onclick=\"window.location.href='editCategory.php?id=$id'\">Edit</button>
+                        </td>
+                        <td class='Delete'>
+                            <button type='button' onclick=\"if(confirm('Delete this record?')) window.location.href='../crudOperations/delete.php?type=category&id=$id'\">Delete</button>
+                        </td>
+                    </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='5'>0 results</td></tr>";
+            }
+            $connection->close();
             ?>
         </table>
     </div>
+
 </body>
 </html>
