@@ -26,6 +26,7 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #fffdd1;
             color: #344E41;
+            font-size: 20pt;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -47,7 +48,7 @@
         .topnav a {
             color: #344E41;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 1rem;
             font-weight: 600;
             padding: 9px 14px;
             border-radius: 999px;
@@ -91,14 +92,14 @@
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 20px;
-            font-size: 15px;
+            font-size: 20px;
             color: #674F2D;
             font-weight: 500;
         }
 
         .greeting strong {
             display: block;
-            font-size: 24px;
+            font-size: 40px;
             font-weight: 800;
             color: #344E41;
             letter-spacing: -0.02em;
@@ -125,7 +126,7 @@
             display: inline-block;
             background: rgba(245, 245, 220, 0.18);
             color: #F5F5DC;
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -144,7 +145,7 @@
         }
 
         .hero p {
-            font-size: 15px;
+            font-size: 18px;
             color: #E4D5B4;
             margin-bottom: 22px;
             max-width: 440px;
@@ -156,7 +157,7 @@
             gap: 8px;
             background-color: #E4D5B4;
             color: #344E41;
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 700;
             text-decoration: none;
             padding: 12px 26px;
@@ -306,8 +307,8 @@
 
         <?php if (hasRole("Admin")): ?>
             <a href="adminDashboard.php">Admin Dashboard</a>
-            <a href="userList.php" onclick="return denyAccess(event)">User List</a>
-            <a href="supplierList.php" onclick="return denyAccess(event)">Supplier List</a>
+            <a href="userList.php">User List</a>
+            <a href="supplierList.php">Supplier List</a>
         <?php endif; ?>
 
         <a href="categoryList.php">Category List</a>
@@ -318,7 +319,8 @@
             <a href="reports.php">Reports</a>
         <?php endif; ?>
 
-        <a class="right" href="/../phpFiles/logout.php">Log out</a>
+        <a class="right" href="userInfo.php">My Profile</a>
+        <a class="right" style="margin-left:0;" href="/../phpFiles/logout.php">Log out</a>
     </div>
 
     <div class="page-container">
@@ -344,112 +346,105 @@
             </div>
 
             <div class="grid">
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=electronics" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/1ddcc7c3-31f4-4ddc-a7f4-2f341144802f.jpg?width=88" alt="Electronics">
                     </div>
                     <span class="card-title">Electronics</span>
                 </a>
 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=books" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/c81a5aaf-5a0a-4ed6-a36d-945967ecfa1c.jpg?width=88" alt="Books">
                     </div>
                     <span class="card-title">Books</span>
                 </a>
-
-                <a href="productsList.php" class="card">
+                
+                <a href="categoryProducts.php?category=household" class="card">
                     <div class="card-img-wrap">
-                        <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/458a7cda-c908-41b1-bd51-a1acc8e27027.jpg?width=88" alt="Home & Kitchen">
+                        <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/079e78c9-0b18-488e-a130-067996f07eaa.jpg?width=88&dpi=2" alt="Household Essentials">
                     </div>
-                    <span class="card-title">Home and Kitchen</span>
+                    <span class="card-title">Household Essentials</span>
                 </a>
 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=vegetables" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/7eb9b28b-44e5-40af-9726-ddeadf7d258b.jpg?width=88" alt="Fresh Vegetables">
                     </div>
                     <span class="card-title">Fresh Vegetables</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=fruits" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/19cc87ad-8887-40af-a040-8f5c075cd496.jpg?width=88" alt="Fresh Fruits">
                     </div>
                     <span class="card-title">Fresh Fruits</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=meat" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/d09d30bf-6e82-4286-9337-9fe35350f44a.jpg?width=88" alt="Meat">
                     </div>
                     <span class="card-title">Meat, Poultry, and Seafood</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=dairy" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/9db8124d-c283-4db7-844a-b08c0ed2a44b.jpg?width=88" alt="Dairy and Eggs">
                     </div>
                     <span class="card-title">Dairy and Eggs</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=sweets" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/27858a34-53fa-4929-a328-baf40d64b375.jpg?width=88" alt="Choc&Sweets">
                     </div>
                     <span class="card-title">Chocolates and Sweets</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=personal" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/ad896b09-432c-45b5-9ee6-c30026a2bcb8.jpg?width=88" alt="Personal Care">
                     </div>
                     <span class="card-title">Personal Care</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=canned" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/0f3ce9c6-56d9-4249-acad-b09227cfae26.jpg?width=88" alt="cannedGoods">
                     </div>
                     <span class="card-title">Canned and Dried Goods</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=pharmacy" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/be10fa79-8362-4514-9a38-02eb8b111451.jpg?width=88" alt="Pharmacy">
                     </div>
                     <span class="card-title">Pharmacy</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=beverages" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/6018a4a0-7e33-4859-a87d-ae7bf21684e6.jpg?width=88" alt="Beverages">
                     </div>
                     <span class="card-title">Beverages</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=bakery" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/5feb3b4f-ddfd-49ea-a506-930c264e5b4e.jpg?width=88" alt="Bakery">
                     </div>
                     <span class="card-title">Bakery and Breakfast</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=pet" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/9e32765f-aec8-4507-9719-c849df4a00ff.jpg?width=88" alt="petNeeds">
                     </div>
                     <span class="card-title">Pet Needs</span>
                 </a>
                 
-                <a href="productsList.php" class="card">
-                    <div class="card-img-wrap">
-                        <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/079e78c9-0b18-488e-a130-067996f07eaa.jpg?width=88" alt="Household">
-                    </div>
-                    <span class="card-title">Household Essentials</span>
-                </a>
-                
-                <a href="productsList.php" class="card">
+                <a href="categoryProducts.php?category=laundry" class="card">
                     <div class="card-img-wrap">
                         <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/7599170f-1e40-4970-a242-ae08ca0143f9.jpg?width=88" alt="Laundry">
                     </div>
