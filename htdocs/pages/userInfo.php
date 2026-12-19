@@ -224,7 +224,6 @@
         <a class="active" href="userInfo.php">My Profile</a>
     </div>
 
-    <!-- ===================== PROFILE ===================== -->
     <div class="box">
         <h2>My Profile</h2>
 
@@ -309,7 +308,6 @@
         </form>
     </div>
 
-    <!-- ===================== CART ===================== -->
     <div class="box">
         <h2>My Cart</h2>
 
